@@ -233,8 +233,7 @@ def lab_platform_section(lang, prefix):
         x, y, width, height = item['crop']
         image = f'<svg class="lab-platform-photo" viewBox="{x} {y} {width} {height}" role="img" aria-label="{E(item["alt"][lang])}" preserveAspectRatio="xMidYMid slice" focusable="false"><image href="{E(prefix+data["image"])}" x="0" y="0" width="{data["image_width"]}" height="{data["image_height"]}"/></svg>'
         cards.append(f'<article class="lab-platform-card"><div class="lab-platform-image">{image}</div><div class="lab-platform-copy"><h3>{E(item["title"][lang])}</h3><p>{E(item["text"][lang])}</p></div></article>')
-    report = '查看 RSC FIRST 2026 口头报告' if lang == 'zh' else 'See the RSC FIRST 2026 oral presentation'
-    return f'<section class="section lab-platform-section" id="lab">{heading(data["kicker"][lang],data["title"][lang])}<p class="lab-platform-intro">{E(data["intro"][lang])}</p><div class="lab-platform-tags">{tags}</div><div class="lab-platform-grid">{"".join(cards)}</div><p class="lab-platform-report"><a href="#conference-rsc-first-2026">{report} ↗</a></p></section>'
+    return f'<section class="section lab-platform-section" id="lab">{heading(data["kicker"][lang],data["title"][lang])}<p class="lab-platform-intro">{E(data["intro"][lang])}</p><div class="lab-platform-tags">{tags}</div><div class="lab-platform-grid">{"".join(cards)}</div></section>'
 
 
 def home_body(profile, papers, software, lang, prefix, activities):
