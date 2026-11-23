@@ -14,6 +14,7 @@
 | 职位、单位、研究方向、经历、Scholar 统计 | `data/profile.json` |
 | 论文、引用快照、DOI、代表作标记 | `data/publications.json` |
 | 基金、教材参编、会议与报告记录 | `data/activities.json` |
+| 实验室仪器、API 与自主控制平台展示 | `data/lab_platform.json`、`images/lab/` |
 | 软件目录、链接、简介 | `data/software.json` |
 | 软件详细介绍 | `content/software/<slug>.zh.md`、`<slug>.en.md` |
 | 各软件累计访问与合计（Cloudflare D1） | `data/analytics.json`，启用方法见 `MAINTENANCE.md` |

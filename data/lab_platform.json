@@ -1,0 +1,78 @@
+{
+  "image": "images/lab/lab-equipment-overview.png",
+  "image_width": 1224,
+  "image_height": 608,
+  "kicker": {
+    "en": "LAB PLATFORM / INSTRUMENTS & CONTROL",
+    "zh": "实验室平台 / 仪器与控制"
+  },
+  "title": {
+    "en": "Automated electroplating laboratory",
+    "zh": "自动化电镀实验室"
+  },
+  "intro": {
+    "en": "Our team designs the hardware and writes the software that runs solution preparation, electrochemical measurements and batch copper plating. We use instrument APIs and SDKs for programmatic control, with 3D microscopy for coating characterization. API integration for microscopy is a next step.",
+    "zh": "我们自主设计硬件并编写控制程序，通过仪器 API 和 SDK 将自动配液、电化学测试和批次铜电镀串起来，再用三维显微表征镀层。显微镜的 API 控制是下一步集成工作。"
+  },
+  "features": [
+    {
+      "en": "FULL API / SDK CONTROL AS A DESIGN GOAL",
+      "zh": "全流程 API / SDK 控制目标"
+    },
+    {
+      "en": "CUSTOM-DESIGNED HARDWARE",
+      "zh": "硬件自主设计"
+    },
+    {
+      "en": "CONTROL SOFTWARE WRITTEN IN-HOUSE",
+      "zh": "控制程序自主编写"
+    }
+  ],
+  "items": [
+    {
+      "crop": [20, 133, 480, 384],
+      "title": {
+        "en": "Formulation & electrochemistry",
+        "zh": "配液与电化学测试"
+      },
+      "text": {
+        "en": "Pump-assisted solution preparation, cleaning and automated electrochemical protocols.",
+        "zh": "通过泵控完成溶液配制、清洗和自动化电化学测试。"
+      },
+      "alt": {
+        "en": "Custom laboratory setup for pump-assisted solution preparation and electrochemical testing.",
+        "zh": "用于泵控配液与电化学测试的自主搭建实验平台。"
+      }
+    },
+    {
+      "crop": [560, 220, 342, 274],
+      "title": {
+        "en": "Automated plating",
+        "zh": "自动化电镀"
+      },
+      "text": {
+        "en": "Custom fixtures and in-house control programs support batch plating of pre-drilled copper coupons.",
+        "zh": "自主设计的夹具和控制程序支持预钻孔铜样品的批次电镀。"
+      },
+      "alt": {
+        "en": "Custom automated plating fixture and copper coupon test station.",
+        "zh": "自主设计的自动电镀夹具与铜样品测试工位。"
+      }
+    },
+    {
+      "crop": [946, 300, 276, 221],
+      "title": {
+        "en": "3D microscopy",
+        "zh": "三维显微表征"
+      },
+      "text": {
+        "en": "Extended-depth-of-field imaging brings coating topography and morphology into the validation workflow.",
+        "zh": "景深融合成像将镀层表面形貌纳入实验验证流程。"
+      },
+      "alt": {
+        "en": "3D microscope imaging a copper coupon for coating morphology analysis.",
+        "zh": "用于铜样品镀层形貌分析的三维显微镜。"
+      }
+    }
+  ]
+}

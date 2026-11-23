@@ -44,6 +44,33 @@
   ],
   "conferences": [
     {
+      "id": "rsc-first-2026",
+      "period": {
+        "en": "19–21 November 2026",
+        "zh": "2026年11月19–21日"
+      },
+      "name": {
+        "en": "RSC FIRST 2026: AI in Chemistry",
+        "zh": "RSC FIRST 2026：人工智能与化学"
+      },
+      "kind": "oral",
+      "location": {
+        "en": "Xiamen, China",
+        "zh": "中国·厦门"
+      },
+      "url": "https://www.rsc.org/events/find-an-event/rsc-first-2026-ai-in-chemistry",
+      "talk": {
+        "title": {
+          "en": "From electrochemical spectroscopic fingerprints to 3D microscopy: an AI-enabled closed-loop electroplating platform",
+          "zh": "从电化学谱学指纹到三维显微：AI 驱动的闭环电镀平台"
+        },
+        "summary": {
+          "en": "I presented how automated cyclic voltammetric stripping (CVS) helps screen copper plating formulations, how stepwise immersion and 3D microscopy reveal changes in deposit morphology, and how measured via geometries inform deposition simulations.",
+          "zh": "报告介绍了如何用自动化循环伏安剥离（CVS）筛选铜电镀配方，用梯次浸没与三维显微观察镀层形貌的变化，以及用实测微孔几何建立沉积模拟。"
+        }
+      }
+    },
+    {
       "id": "fepam-2026",
       "period": {
         "en": "21–23 August 2026",

@@ -7,6 +7,21 @@
     target.hash = location.hash;
     location.assign(target.href);
   });
+  const directory = document.querySelector('.directory-content');
+  if (directory) {
+    function markCurrentSection() {
+      const section = directory.querySelector(':target')?.closest('.directory-content > section');
+      for (const link of document.querySelectorAll('.site-header nav a')) {
+        if (section && link.hash === '#' + section.id) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      }
+    }
+    window.addEventListener('hashchange', markCurrentSection);
+    markCurrentSection();
+  }
   const list = document.querySelector('[data-publications]');
   if (!list) return;
   const rows = [...list.querySelectorAll('[data-publication]')];

@@ -25,7 +25,7 @@ def software_name(project, lang):
 
 TEXT = {
     'zh': {
-        'skip': '跳至正文', 'navigation': '主导航', 'about': '关于我', 'research': '研究', 'software': '软件', 'publications': '论文', 'contact': '联系',
+        'skip': '跳至正文', 'navigation': '主导航', 'about': '关于我', 'research': '研究', 'software': '软件', 'lab': '实验室', 'publications': '论文', 'contact': '联系',
         'title': '苏禹铭 Yuming Su · 个人学术主页', 'description': '苏禹铭的个人学术主页：可解释化学机器学习、自动化电化学、双光子吸收，以及科研软件与论文。',
         'hero': '用可解释的模型理解化学，<br>用自动化实验探索材料。', 'eyebrow': '化学 · 机器学习 · 自动化', 'portrait_caption': '化学 × 数据 × 实验',
         'email': '邮件', 'citations': '总引用', 'hindex': 'h 指数', 'i10index': 'i10 指数',
@@ -45,7 +45,7 @@ TEXT = {
         'contact_project': '联系了解软件 ↗', 'stage': '开发阶段', 'availability': '获取方式',
     },
     'en': {
-        'skip': 'Skip to content', 'navigation': 'Main navigation', 'about': 'About', 'research': 'Research', 'software': 'Software', 'publications': 'Publications', 'contact': 'Contact',
+        'skip': 'Skip to content', 'navigation': 'Main navigation', 'about': 'About', 'research': 'Research', 'software': 'Software', 'lab': 'Lab', 'publications': 'Publications', 'contact': 'Contact',
         'title': 'Yuming Su · Chemistry, Machine Learning & Automation', 'description': 'Yuming Su: interpretable chemical machine learning, automated electrochemistry, two-photon absorption, research software and publications.',
         'hero': 'Understanding chemistry with interpretable models.<br>Exploring materials through automated experiments.', 'eyebrow': 'CHEMISTRY · MACHINE LEARNING · AUTOMATION', 'portrait_caption': 'CHEMISTRY × DATA × EXPERIMENTS',
         'email': 'Email', 'citations': 'Citations', 'hindex': 'h-index', 'i10index': 'i10-index',
@@ -211,6 +211,9 @@ def academic_activities(data, lang):
             name = f'<a href="{E(item["url"])}">{name} ↗</a>'
         location = E(item['location'][lang])
         award = f'<span class="conference-award">{E(item["award"][lang])}</span>' if item.get('award') else ''
+        if 'talk' in item:
+            talk = item['talk']
+            name += f'<p class="conference-talk-title">{E(talk["title"][lang])}</p><p class="conference-talk-summary">{E(talk["summary"][lang])}</p>'
         events.append(f'<tr id="conference-{E(item["id"])}"><td>{E(item["period"][lang])}</td><th scope="row">{name}</th><td>{location}</td><td>{kind}{award}</td></tr>')
     if events:
         title = '学术报告与会议' if zh else 'Talks & conferences'
@@ -220,6 +223,37 @@ def academic_activities(data, lang):
     if not groups:
         return ''
     return f'<section class="section" id="activities">{heading("学术经历" if zh else "ACADEMIC RECORD", "学术活动" if zh else "Academic activities")}{"".join(groups)}</section>'
+
+
+def lab_platform_section(lang, prefix):
+    data = load('lab_platform')
+    tags = ''.join(f'<span class="lab-platform-tag">{E(item[lang])}</span>' for item in data['features'])
+    cards = []
+    for item in data['items']:
+        x, y, width, height = item['crop']
+        image = f'<svg class="lab-platform-photo" viewBox="{x} {y} {width} {height}" role="img" aria-label="{E(item["alt"][lang])}" preserveAspectRatio="xMidYMid slice" focusable="false"><image href="{E(prefix+data["image"])}" x="0" y="0" width="{data["image_width"]}" height="{data["image_height"]}"/></svg>'
+        cards.append(f'<article class="lab-platform-card"><div class="lab-platform-image">{image}</div><div class="lab-platform-copy"><h3>{E(item["title"][lang])}</h3><p>{E(item["text"][lang])}</p></div></article>')
+    report = '查看 RSC FIRST 2026 口头报告' if lang == 'zh' else 'See the RSC FIRST 2026 oral presentation'
+    return f'<section class="section lab-platform-section" id="lab">{heading(data["kicker"][lang],data["title"][lang])}<p class="lab-platform-intro">{E(data["intro"][lang])}</p><div class="lab-platform-tags">{tags}</div><div class="lab-platform-grid">{"".join(cards)}</div><p class="lab-platform-report"><a href="#conference-rsc-first-2026">{report} ↗</a></p></section>'
+
+
+def section_directory(lang):
+    entries = [
+        ('about', '背景与教育经历', 'Biography and education'),
+        ('research', '可解释机器学习、自动化电化学与双光子吸收', 'Interpretable machine learning, automated electrochemistry and two-photon absorption'),
+        ('software', '科研软件、在线计算与使用指南', 'Research software, online tools and guides'),
+        ('lab', '自动化电镀仪器、API 与自主控制', 'Electroplating instruments, APIs and custom control software'),
+        ('publications', '代表性论文与学术成果', 'Selected papers and scholarly work'),
+        ('activities', '学术报告、会议、科研基金与教学', 'Talks, conferences, research funding and teaching'),
+        ('contact', '学术交流与合作', 'Academic enquiries and collaboration'),
+    ]
+    labels = dict(TEXT[lang], activities='学术活动' if lang == 'zh' else 'Activities')
+    links = []
+    for section, zh, en in entries:
+        description = zh if lang == 'zh' else en
+        links.append(f'<li><a href="#{section}"><strong>{labels[section]}</strong><span>{E(description)}</span><span class="directory-arrow" aria-hidden="true">→</span></a></li>')
+    title = '浏览栏目' if lang == 'zh' else 'Explore the site'
+    return f'<section class="section section-directory" aria-labelledby="directory-title"><h2 id="directory-title">{title}</h2><ul>{"".join(links)}</ul></section>'
 
 
 def home_body(profile, papers, software, lang, prefix, activities):
@@ -244,7 +278,7 @@ def home_body(profile, papers, software, lang, prefix, activities):
     ordered = sorted((p for p in papers if p['type'] != 'resource'), key=lambda p:(p.get('display_priority', 100000), -(p['citations'] if p['citations'] is not None else -1), -p['year']))
     pub_rows = ''.join(publication(p,t,lang,hidden=i>=10) for i,p in enumerate(ordered))
     count = t['results_selected'].format(count=min(10,len(ordered)))
-    return f'''<div class="container">
+    return f'''<div class="container home-directory">
       <section id="home" class="hero" aria-label="Yuming Su">
         <div class="hero-main"><div class="hero-intro"><div class="eyebrow">{t['eyebrow']}</div>
           <h1>Yuming Su<span class="chinese-name">苏禹铭</span></h1><p class="role">{E(profile['position'][lang])}</p>
@@ -253,9 +287,13 @@ def home_body(profile, papers, software, lang, prefix, activities):
         <figure class="portrait-wrap"><div class="portrait-frame"><img class="profile-photo" src="{prefix}images/profile.jpg?v={portrait_version}" alt="Yuming Su / 苏禹铭" width="886" height="1067"></div></figure>
       </section>
       <div class="metrics-band" aria-label="{t['snapshot']}">{metrics}<div class="metrics-note"><a href="{E(links['scholar'])}">{t['snapshot']} ↗</a><br>{E(t['snapshot_note'].format(date=snapshot['date'], citations_date=snapshot.get('citations_date', snapshot['date'])))}</div></div>
+      {section_directory(lang)}
+      <p class="directory-back"><a href="#home">← {'返回栏目' if lang == 'zh' else 'All sections'}</a></p>
+      <div class="directory-content">
       <section class="section" id="about">{heading(t['about_kicker'],t['about_title'])}<div class="about-layout"><div class="prose">{markdown(ROOT/'content'/f'about.{lang}.md')}</div><div class="timeline">{timeline}</div></div></section>
       <section class="section" id="research">{heading(t['research_kicker'],t['research_title'])}<div class="research-grid">{research}</div></section>
       <section class="section" id="software">{heading(t['software_kicker'],t['software_title'],f'<a class="section-link" href="{E(links["github"])}">GitHub ↗</a>')}{online_note}<div class="software-list">{rows}</div></section>
+      {lab_platform_section(lang,prefix)}
       <section class="section" id="publications">{heading(t['pub_kicker'],t['pub_title'],f'<a class="section-link" href="{E(links["scholar"])}">{t["full_list"]}</a>')}
         <p class="publication-intro">{E(t['pub_intro'].format(date=snapshot['date']))}</p>
         <p class="result-count" id="publication-count" aria-live="polite" data-template="{E(t['results_selected'])}">{count}</p>
@@ -263,6 +301,7 @@ def home_body(profile, papers, software, lang, prefix, activities):
       </section>
       {academic_activities(activities,lang)}
       <section class="contact-section" id="contact"><div><p class="section-kicker">{t['contact']}</p><h2>{t['contact_title']}</h2><p>{t['contact_text']}</p></div><a class="button" href="mailto:{E(profile['email'])}">{E(profile['email'])} <span aria-hidden="true">↗</span></a></section>
+      </div>
     </div>'''
 
 def project_media(project, lang, prefix):
@@ -414,7 +453,7 @@ def build(check=False):
                 continue
             other = 'zh' if lang=='en' else 'en'
             language_url = prefix + language_root(other) + ('software/'+project['slug']+'/' if project else '')
-            nav = ''.join(f'<a href="{home}#{section}">{t[section]}</a>' for section in ['about','research','software','publications','contact'])
+            nav = ''.join(f'<a href="{home}#{section}">{t[section]}</a>' for section in ['about','research','software','lab','publications','contact'])
             activity_label = '学术活动' if lang=='zh' else 'Activities'
             nav = nav.replace(f'<a href="{home}#contact">',f'<a href="{home}#activities">{activity_label}</a><a href="{home}#contact">')
             body = project_body(project,papers,lang,home,prefix,profile['email']) if project else home_body(profile,papers,visible_software,lang,prefix,activities)

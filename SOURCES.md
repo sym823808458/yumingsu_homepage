@@ -201,6 +201,14 @@ The supplied CV explicitly identifies Prof. 汪骋 (Cheng Wang) as the PhD advis
 
 The author supplied an updated total of 805 citations for the personal homepage. The citation total is dated 2026-11-18. The previously supplied h-index (14), i10-index (15), and per-paper citation counts are retained as of 2026-10-19; no newer values were supplied. The homepage labels these dates separately and links to the live Google Scholar profile. These are dated snapshots, not a live API feed.
 
+## RSC FIRST oral presentation — 2026-11-23
+
+The Royal Society of Chemistry event listing confirms the conference name, dates and city: https://www.rsc.org/events/find-an-event/rsc-first-2026-ai-in-chemistry . The speaker confirmed the oral presentation and supplied a bilingual outline recording the original English title and the topics summarized on the site.
+
+## Electroplating laboratory showcase — 2026-11-20
+
+The author supplied a three-photo overview of the laboratory stations: pump-assisted formulation and electrochemical testing, batch plating of pre-drilled copper coupons, and 3D microscopy. The photos are extracted from that supplied overview and displayed with bilingual text. Progress notes dated 2026-08-07 describe the automated dosing/electrochemistry and plating platform as running, with microscopy equipment received and training complete. A 2026-09-10 work plan still lists microscope SDK/API integration as work not yet started. The public text therefore emphasizes API/SDK-first design and in-house hardware/control programming while distinguishing the running electrochemical/plating workflow from the planned full microscopy interface integration.
+
 
 ## Interactive TPA and wind workspaces (2026-10-25)
 
