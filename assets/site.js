@@ -7,10 +7,10 @@
     target.hash = location.hash;
     location.assign(target.href);
   });
-  const directory = document.querySelector('.directory-content');
-  if (directory) {
+  const homepage = document.querySelector('.home-directory');
+  if (homepage) {
     function markCurrentSection() {
-      const section = directory.querySelector(':target')?.closest('.directory-content > section');
+      const section = homepage.querySelector(':target')?.closest('.home-overview > section, .directory-content > section');
       for (const link of document.querySelectorAll('.site-header nav a')) {
         if (section && link.hash === '#' + section.id) {
           link.setAttribute('aria-current', 'location');

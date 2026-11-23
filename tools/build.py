@@ -237,25 +237,6 @@ def lab_platform_section(lang, prefix):
     return f'<section class="section lab-platform-section" id="lab">{heading(data["kicker"][lang],data["title"][lang])}<p class="lab-platform-intro">{E(data["intro"][lang])}</p><div class="lab-platform-tags">{tags}</div><div class="lab-platform-grid">{"".join(cards)}</div><p class="lab-platform-report"><a href="#conference-rsc-first-2026">{report} ↗</a></p></section>'
 
 
-def section_directory(lang):
-    entries = [
-        ('about', '背景与教育经历', 'Biography and education'),
-        ('research', '可解释机器学习、自动化电化学与双光子吸收', 'Interpretable machine learning, automated electrochemistry and two-photon absorption'),
-        ('software', '科研软件、在线计算与使用指南', 'Research software, online tools and guides'),
-        ('lab', '自动化电镀仪器、API 与自主控制', 'Electroplating instruments, APIs and custom control software'),
-        ('publications', '代表性论文与学术成果', 'Selected papers and scholarly work'),
-        ('activities', '学术报告、会议、科研基金与教学', 'Talks, conferences, research funding and teaching'),
-        ('contact', '学术交流与合作', 'Academic enquiries and collaboration'),
-    ]
-    labels = dict(TEXT[lang], activities='学术活动' if lang == 'zh' else 'Activities')
-    links = []
-    for section, zh, en in entries:
-        description = zh if lang == 'zh' else en
-        links.append(f'<li><a href="#{section}"><strong>{labels[section]}</strong><span>{E(description)}</span><span class="directory-arrow" aria-hidden="true">→</span></a></li>')
-    title = '浏览栏目' if lang == 'zh' else 'Explore the site'
-    return f'<section class="section section-directory" aria-labelledby="directory-title"><h2 id="directory-title">{title}</h2><ul>{"".join(links)}</ul></section>'
-
-
 def home_body(profile, papers, software, lang, prefix, activities):
     t = TEXT[lang]
     portrait_version = hashlib.sha256((ROOT/'images/profile.jpg').read_bytes()).hexdigest()[:12]
@@ -279,6 +260,7 @@ def home_body(profile, papers, software, lang, prefix, activities):
     pub_rows = ''.join(publication(p,t,lang,hidden=i>=10) for i,p in enumerate(ordered))
     count = t['results_selected'].format(count=min(10,len(ordered)))
     return f'''<div class="container home-directory">
+      <div class="home-overview">
       <section id="home" class="hero" aria-label="Yuming Su">
         <div class="hero-main"><div class="hero-intro"><div class="eyebrow">{t['eyebrow']}</div>
           <h1>Yuming Su<span class="chinese-name">苏禹铭</span></h1><p class="role">{E(profile['position'][lang])}</p>
@@ -287,10 +269,11 @@ def home_body(profile, papers, software, lang, prefix, activities):
         <figure class="portrait-wrap"><div class="portrait-frame"><img class="profile-photo" src="{prefix}images/profile.jpg?v={portrait_version}" alt="Yuming Su / 苏禹铭" width="886" height="1067"></div></figure>
       </section>
       <div class="metrics-band" aria-label="{t['snapshot']}">{metrics}<div class="metrics-note"><a href="{E(links['scholar'])}">{t['snapshot']} ↗</a><br>{E(t['snapshot_note'].format(date=snapshot['date'], citations_date=snapshot.get('citations_date', snapshot['date'])))}</div></div>
-      {section_directory(lang)}
-      <p class="directory-back"><a href="#home">← {'返回栏目' if lang == 'zh' else 'All sections'}</a></p>
-      <div class="directory-content">
       <section class="section" id="about">{heading(t['about_kicker'],t['about_title'])}<div class="about-layout"><div class="prose">{markdown(ROOT/'content'/f'about.{lang}.md')}</div><div class="timeline">{timeline}</div></div></section>
+      <section class="contact-section" id="contact"><div><p class="section-kicker">{t['contact']}</p><h2>{t['contact_title']}</h2><p>{t['contact_text']}</p></div><a class="button" href="mailto:{E(profile['email'])}">{E(profile['email'])} <span aria-hidden="true">↗</span></a></section>
+      </div>
+      <p class="directory-back"><a href="#home">← {'返回首页' if lang == 'zh' else 'Back to home'}</a></p>
+      <div class="directory-content">
       <section class="section" id="research">{heading(t['research_kicker'],t['research_title'])}<div class="research-grid">{research}</div></section>
       <section class="section" id="software">{heading(t['software_kicker'],t['software_title'],f'<a class="section-link" href="{E(links["github"])}">GitHub ↗</a>')}{online_note}<div class="software-list">{rows}</div></section>
       {lab_platform_section(lang,prefix)}
@@ -300,7 +283,6 @@ def home_body(profile, papers, software, lang, prefix, activities):
         <ol class="publication-list" data-publications>{pub_rows}</ol><noscript><p class="result-count">{t['static_papers']}</p></noscript>
       </section>
       {academic_activities(activities,lang)}
-      <section class="contact-section" id="contact"><div><p class="section-kicker">{t['contact']}</p><h2>{t['contact_title']}</h2><p>{t['contact_text']}</p></div><a class="button" href="mailto:{E(profile['email'])}">{E(profile['email'])} <span aria-hidden="true">↗</span></a></section>
       </div>
     </div>'''
 
