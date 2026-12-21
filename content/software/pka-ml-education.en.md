@@ -52,4 +52,4 @@ If training fails, inspect the status and excluded cells. At least two complete 
 
 ## Desktop version
 
-The original GUI and datasets remain available in the [public repository](https://github.com/sym823808458/pKaMLEducation), with Windows executables on [figshare](https://doi.org/10.6084/m9.figshare.29755451). Web adapter 2.0.0 follows its six-step sequence; numeric CSV data can be edited before training.
+The original GUI and datasets remain available in the [public repository](https://github.com/sym823808458/pKaMLEducation). Web adapter 2.0.0 follows its six-step sequence; numeric CSV data can be edited before training.

@@ -38,25 +38,13 @@
 
 这是一个明确的程序错误，影响大小需逐分子评估。四个分子的单变量对照（每个分子 30 个激发态）仅修复这一处，保持激发能、态数、展宽及其余 SOS 公式不变，主峰截面的变化分别约为 **+0.009%、+0.856%、+0.785%、−0.885%**。部分非主峰采样点的相对变化达到 **10.72%**（统计范围为原响应至少达到原主峰 10% 的采样点）。不能由这四个案例主峰影响较小推断所有分子均可忽略，也不能用统一系数修正旧结果；受影响的输入应使用修正版重算，历史结果保留。
 
-Python 必须在循环前执行 `mu0 = mu[0, 0, :].copy()`，再对全部对角元执行 `mu[i, i, :] -= mu0`。**`.copy()` 必须保留**，否则 NumPy 切片仍可能随原矩阵一起改变。非对角跃迁偶极矩保持不变，相减量须采用一致的单位、坐标系和电子／总偶极矩定义。**这一修复与弛豫密度处理是两个独立问题**；上述百分比不是弛豫密度的影响。具体范围与代码示例见[公开修复说明](https://github.com/sym823808458/calculateTPAbyMATLAB/blob/main/REFERENCE_FIX.md)。
+数值修正见[公开修复说明](https://github.com/sym823808458/calculateTPAbyMATLAB/blob/main/REFERENCE_FIX.md)。
 
 这里固定使用的 Multiwfn 3.8(dev)、2024-10-20 版本，在 Gaussian 导出中给出基态总偶极矩和激发态电子偶极矩对角元。服务器由 fchk 核电荷与笛卡尔坐标计算核贡献，先统一为电子贡献定义，再扣除已保存的基态参考。报告和 `dipole_reference.csv` 保留原始、统一定义后及差值三组向量。核贡献接近零会如实记录，不能仅凭“仅电子贡献”的注释断言某个历史样本存在显著混用误差。
 
-## Python 配套版本
-
-已有的配套脚本 `tpa_from_multiwfn.py` 读取 Multiwfn 文本中的基态偶极矩、基态到激发态及激发态之间的跃迁矩和激发能。输入是导出的偶极矩文本，不是直接读取 Gaussian 原始日志。
-
-通过上方联系入口获取 Python 配套程序后：
-
-- 创建环境：`conda create -n tpa python=3.11`，然后运行 `conda activate tpa`。
-- 安装两个依赖：`python -m pip install numpy matplotlib`。
-- 将导出的文本放入脚本旁的 `tpa_inputs` 文件夹，运行 `python tpa_from_multiwfn.py --input-dir tpa_inputs --output-dir tpa_outputs --plot`。
-
-程序生成 `tpa_summary.csv`、每个分子的 `*_tpa_spectrum.csv`，以及可选的 `plots/` 光谱 PNG。Python 后处理不需要 MATLAB；重新生成电子结构与偶极矩输入仍需要上游量化软件。
-
 ## MATLAB 路线
 
-[公开 MATLAB 仓库](https://github.com/sym823808458/calculateTPAbyMATLAB)提供 Gaussian 与 Multiwfn 示例、`batchTDM.bat` 和 `calculateTPAinbatchpar.m`。公开版的对角元参考循环已于 2026-10-20 修正，但未认证 MATLAB 运行结果或绝对截面。它保留为原工作流的公开源码入口；Python 配套版本目前通过联系单独获取。
+[公开 MATLAB 仓库](https://github.com/sym823808458/calculateTPAbyMATLAB)提供 Gaussian 与 Multiwfn 示例、`batchTDM.bat` 和 `calculateTPAinbatchpar.m`。公开版的对角元参考循环已于 2026-10-20 修正，但未认证 MATLAB 运行结果或绝对截面。它保留为原工作流的公开源码入口。
 
 ## 输出与结果核对
 

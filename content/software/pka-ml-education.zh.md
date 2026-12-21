@@ -52,4 +52,4 @@
 
 ## 桌面版本
 
-原 GUI 和数据集见[公开仓库](https://github.com/sym823808458/pKaMLEducation)，Windows 可执行程序见 [figshare](https://doi.org/10.6084/m9.figshare.29755451)。网页适配器 2.0.0 遵循其六步顺序，训练前可编辑数值 CSV 数据。
+原 GUI 和数据集见[公开仓库](https://github.com/sym823808458/pKaMLEducation)。网页适配器 2.0.0 遵循其六步顺序，训练前可编辑数值 CSV 数据。

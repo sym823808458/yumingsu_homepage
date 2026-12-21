@@ -8,7 +8,7 @@ The workspace offers **pure software extraction** and a **Qwen-assisted** mode. 
 
 Open **Review curves** beside a completed task to compare the curves with the original image.
 
-- Use the live eraser, click-to-add brush and rectangular mask on the original. Qwen-assisted extraction identifies legend labels and color swatches for masking.
+- Use the live eraser, click-to-add brush and rectangular mask on the original. In Qwen-assisted mode, the model proposes where to look for an in-plot legend. GBLine V2 checks the pixels in that region and masks only the verified legend components. If a proposed legend cannot be verified, the task requests review.
 - Start manual calibration, double-click X1, X2, Y1 and Y2 and enter the values in the dialogs. Linear, logarithmic and reversed axes are supported.
 - Pick colors outside masks and re-extract with the selected calibration and masks. Double-click a vertical or horizontal line on the redrawn plot to read curve intersections.
 - Save edits and download the reviewed CSV bundle. Segment IDs preserve gaps.

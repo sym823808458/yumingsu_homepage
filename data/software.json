@@ -166,7 +166,6 @@
       "zh": "六步决策树教学工作台：查看并编辑数据、划分分子、选择树深度并训练、解释模型，最后填写测试特征并预测有机酸 pKa。"
     },
     "repository": "https://github.com/sym823808458/pKaMLEducation",
-    "download": "https://doi.org/10.6084/m9.figshare.29755451",
     "tags": [
       "Python",
       "GUI",

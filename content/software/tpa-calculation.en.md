@@ -38,25 +38,13 @@ Every diagonal must use **Δμᵢ = μᵢᵢ − μ₀₀**, with a copy of μ�
 
 This is a definite programming error; its impact must be assessed molecule by molecule. An isolated four-molecule comparison (30 excited states per molecule), changing only this loop while keeping excitation energies, state count, damping and all other SOS expressions fixed, gave main-peak cross-section changes of **+0.009%, +0.856%, +0.785% and −0.885%**. Some non-main-peak samples changed by as much as **10.72%** relative to their original value (within samples whose original response was at least 10% of the original peak). Small main-peak effects in these four cases cannot be generalized to other molecules, and no universal scaling factor can repair old results. Recalculate affected inputs with the corrected code; historical outputs are preserved.
 
-In Python, save `mu0 = mu[0, 0, :].copy()` before the loop, then apply `mu[i, i, :] -= mu0` to every diagonal. **Keep `.copy()`**: a NumPy slice without it may still change with the source matrix. Off-diagonal transition dipoles remain unchanged. Subtracted vectors must share units, coordinates and electronic/total definitions. **This reference-overwrite repair and relaxed-density treatment are independent issues**; the comparison does not measure a relaxed-density effect. The published [correction note](https://github.com/sym823808458/calculateTPAbyMATLAB/blob/main/REFERENCE_FIX.md) gives the scope and code examples.
+See the [public correction note](https://github.com/sym823808458/calculateTPAbyMATLAB/blob/main/REFERENCE_FIX.md) for the numerical correction.
 
 In the pinned Multiwfn 3.8(dev), 2024-10-20 build used here, the Gaussian export has a total ground dipole and electronic excited-state diagonals. The server computes the nuclear vector from fchk nuclear charges and Cartesian coordinates, puts all permanent dipoles on a common electronic basis, and then applies the saved reference. The report and `dipole_reference.csv` retain raw, normalized and difference vectors. A near-zero nuclear vector is reported numerically; the electronic-only annotation alone does not demonstrate a significant mixing error in a particular historical sample.
 
-## Python companion
-
-The existing `tpa_from_multiwfn.py` companion reads Multiwfn text containing the ground-state dipole, ground-to-excited and excited-to-excited transition moments, and excitation energies. Its input is the exported transition-dipole text, rather than a raw Gaussian log.
-
-After obtaining the Python companion through the contact link above:
-
-- Create an environment: `conda create -n tpa python=3.11`, then `conda activate tpa`.
-- Install the two dependencies: `python -m pip install numpy matplotlib`.
-- Put the exported files in `tpa_inputs` beside the script, and run `python tpa_from_multiwfn.py --input-dir tpa_inputs --output-dir tpa_outputs --plot`.
-
-It writes `tpa_summary.csv`, one `*_tpa_spectrum.csv` per molecule, and optional PNG spectra under `plots/`. Python post-processing does not require MATLAB; generating new electronic-structure and dipole inputs still requires the upstream chemistry tools.
-
 ## MATLAB route
 
-The [public MATLAB repository](https://github.com/sym823808458/calculateTPAbyMATLAB) provides Gaussian and Multiwfn examples, `batchTDM.bat`, and `calculateTPAinbatchpar.m`. The public diagonal-reference loop was corrected on 2026-10-20; MATLAB execution and absolute cross sections have not been certified. It remains the public source entry for the original workflow; the Python companion is currently shared separately by enquiry.
+The [public MATLAB repository](https://github.com/sym823808458/calculateTPAbyMATLAB) provides Gaussian and Multiwfn examples, `batchTDM.bat`, and `calculateTPAinbatchpar.m`. The public diagonal-reference loop was corrected on 2026-10-20; MATLAB execution and absolute cross sections have not been certified. It remains the public source entry for the original workflow.
 
 ## Reading and comparing results
 
