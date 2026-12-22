@@ -16,7 +16,7 @@ function fixture() {
       textContent:'…', dataset:{visitCount:name}, hasAttribute: attr => attr==='data-visit-total' && name==='total'
     }));
     vm.runInNewContext(source, {
-      document:{body:{dataset:{analyticsProvider:'cloudflare-d1',analyticsEndpoint:'https://stats.yumingsu.top',analyticsHosts:'yumingsu.top,www.yumingsu.top,sym823808458.github.io',analyticsSoftware:slug,analyticsMinutes:'30'}},documentElement:{lang:zh?'zh-CN':'en'},querySelectorAll:()=>nodes},
+      document:{body:{dataset:{analyticsProvider:'cloudflare-d1',analyticsEndpoint:'https://stats.yumingsu.top',analyticsHosts:'yumingsu.top,www.yumingsu.top,sym823808458.github.io',analyticsSoftware:slug,analyticsMinutes:'30'}},documentElement:{lang:zh?'zh-CN':'en'},querySelector:()=>null,querySelectorAll:()=>nodes},
       location:{hostname}, crypto:webcrypto, Uint8Array, Intl, AbortSignal,
       Date:{now:()=>state.clock},
       sessionStorage:{getItem:key=>{if(storageBlocked)throw Error('blocked');return saved.get(key)||null;},setItem:(key,value)=>{if(storageBlocked)throw Error('blocked');saved.set(key,value);}},

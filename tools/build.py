@@ -291,7 +291,9 @@ def home_body(profile, papers, software, lang, prefix, activities):
         <figure class="portrait-wrap"><div class="portrait-frame"><img class="profile-photo" src="{prefix}images/profile.jpg?v={portrait_version}" alt="Yuming Su / 苏禹铭" width="886" height="1067"></div></figure>
       </section>
       <div class="metrics-band" aria-label="{t['snapshot']}">{metrics}<div class="metrics-note"><a href="{E(links['scholar'])}">{t['snapshot']} ↗</a><br>{E(t['snapshot_note'].format(date=snapshot['date'], citations_date=snapshot.get('citations_date', snapshot['date'])))}</div></div>
-      <section class="section" id="about">{heading(t['about_kicker'],t['about_title'])}<div class="about-layout"><div class="prose">{markdown(ROOT/'content'/f'about.{lang}.md')}</div><div class="timeline">{timeline}</div></div></section>
+      <section class="section" id="about">{heading(t['about_kicker'],t['about_title'])}<div class="about-layout"><div class="prose">{markdown(ROOT/'content'/f'about.{lang}.md')}</div><div class="timeline">{timeline}</div></div>
+        <p class="stats-note homepage-visits" data-homepage-visits hidden><span>{'主页累计访问' if lang == 'zh' else 'Recorded homepage visits'}</span> <strong data-homepage-count></strong> <span data-homepage-since></span></p>
+      </section>
       <section class="contact-section" id="contact"><div><p class="section-kicker">{t['contact']}</p><h2>{t['contact_title']}</h2><p>{t['contact_text']}</p></div><a class="button" href="mailto:{E(profile['email'])}">{E(profile['email'])} <span aria-hidden="true">↗</span></a></section>
       </div>
       <p class="directory-back"><a href="#home">← {'返回首页' if lang == 'zh' else 'Back to home'}</a></p>

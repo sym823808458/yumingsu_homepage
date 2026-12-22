@@ -116,6 +116,7 @@ D1 只保存六项累计值、数据库初始化时间和临时随机去重事�
 - 新增或隐藏软件时，要同步 Worker、schema、`assets/analytics.js` 和构建器的固定软件名单；不要只改前端。
 - 本地验证：`node --test tools/test_analytics.mjs`、正常构建三项检查；预览 hostname 不在 allowed_hosts 内，禁止本地预览误采集。
 - 紧急停采：将 enabled 改为 false，重新构建发布。保留数据库，日后恢复可继续累计。免费方案仍有 Workers / D1 配额，达到额度可能暂时不可用，不应自动升级付费。
+- About 底部的主页计数使用独立的 `/v1/homepage/counts` 与 `/v1/homepage/visit`，中英文首页合并，同一标签页 30 分钟内计一次。启用时先在现有 D1 执行私有运维目录 `cloudflare_counter/homepage-schema.sql`，再发布其中的 `worker.js`。开始日期来自 D1，旧访问不补计。软件合计不包含主页。
 
 此段替代此前尚未启用的 GoatCounter 准备方案。基础构建没有增加任何依赖或新框架。
 

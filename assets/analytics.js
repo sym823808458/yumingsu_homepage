@@ -23,10 +23,10 @@
     return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
   }
 
-  function visitRecord() {
-    if (!slug) return null; // The homepage reads totals without submitting visits.
+  function visitRecord(scope) {
+    if (!scope) return null;
     try {
-      const key = 'software-visit:v1:' + slug;
+      const key = 'software-visit:v1:' + scope;
       const now = Date.now();
       const saved = JSON.parse(sessionStorage.getItem(key) || 'null');
       if (saved && uuidPattern.test(saved.id) && Number.isFinite(saved.at) && saved.at <= now && now - saved.at < minutes * 60000) {
@@ -54,33 +54,48 @@
     return data;
   }
 
-  async function request(path, options = {}) {
+  async function requestJSON(path, options = {}) {
     const response = await fetch(endpoint + path, {
       credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
       signal: AbortSignal.timeout(8000), ...options
     });
     if (!response.ok) throw new Error('Counter unavailable');
-    return validate(await response.json());
+    return response.json();
   }
 
-  async function counts() {
-    const record = visitRecord();
+  async function recordedCounts(record, readPath, writePath, payload, validateResponse) {
     if (record && record.value.confirmed !== true) {
       try {
-        const data = await request('/v1/visit', {
+        const data = validateResponse(await requestJSON(writePath, {
           method: 'POST', headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({software: slug, event_id: record.value.id})
-        });
+          body: JSON.stringify({...payload, event_id: record.value.id})
+        }));
         try {
           sessionStorage.setItem(record.key, JSON.stringify({...record.value, confirmed: true}));
         } catch { /* The saved event ID still makes a retry idempotent. */ }
         return data;
       } catch { /* Leave the ID unconfirmed and reuse it on the next visit. */ }
     }
-    return request('/v1/counts');
+    return validateResponse(await requestJSON(readPath));
   }
 
-  counts().then(data => {
+  const homepage = document.querySelector('[data-homepage-visits]');
+  if (homepage && !slug) {
+    function validateHomepage(data) {
+      if (!data || !Number.isSafeInteger(data.total) || data.total < 0 ||
+          typeof data.started_at !== 'string' || !/^\d{4}-\d{2}-\d{2}T/.test(data.started_at)) {
+        throw new Error('Invalid homepage count');
+      }
+      return data;
+    }
+    recordedCounts(visitRecord('homepage'), '/v1/homepage/counts', '/v1/homepage/visit', {}, validateHomepage).then(data => {
+      homepage.querySelector('[data-homepage-count]').textContent = new Intl.NumberFormat(zh ? 'zh-CN' : 'en').format(data.total);
+      homepage.querySelector('[data-homepage-since]').textContent = (zh ? '（自 ' : '(since ') + data.started_at.slice(0, 10) + (zh ? ' 起）' : ')');
+      homepage.hidden = false;
+    }).catch(() => { /* Display only a verified aggregate. */ });
+  }
+
+  recordedCounts(visitRecord(slug), '/v1/counts', '/v1/visit', {software: slug}, validate).then(data => {
     const format = new Intl.NumberFormat(zh ? 'zh-CN' : 'en');
     for (const node of nodes) {
       const value = node.hasAttribute('data-visit-total') ? data.total : data.counts[node.dataset.visitCount];
