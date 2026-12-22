@@ -205,6 +205,12 @@ The author supplied an updated total of 805 citations for the personal homepage.
 
 The Royal Society of Chemistry event listing confirms the conference name, dates and city: https://www.rsc.org/events/find-an-event/rsc-first-2026-ai-in-chemistry . The speaker confirmed the oral presentation and supplied a bilingual outline recording the original English title and the topics summarized on the site.
 
+## Shanghai electroplating conference and laboratory milestones
+
+The supplied third-round conference notice lists the meeting on 18–20 December 2026 at Shanghai Jiao Tong University, Minhang Campus, and Yuming Su's oral presentation on 20 December at 14:00–14:20. The speaker confirmed participation. English names are descriptive translations.
+
+Laboratory milestones use the August 2026 progress report, the May 2026 hardware handover, and the November 2026 RSC FIRST presentation. Dates refer to documented integration, validation or demonstration milestones. Imaging use and microscope API integration are recorded separately.
+
 ## Electroplating laboratory showcase — 2026-11-20
 
 The author supplied a three-photo overview of the laboratory stations: pump-assisted formulation and electrochemical testing, batch plating of pre-drilled copper coupons, and 3D microscopy. The photos are extracted from that supplied overview and displayed with bilingual text. Progress notes dated 2026-08-07 describe the automated dosing/electrochemistry and plating platform as running, with microscopy equipment received and training complete. A 2026-09-10 work plan still lists microscope SDK/API integration as work not yet started. The public text therefore emphasizes API/SDK-first design and in-house hardware/control programming while distinguishing the running electrochemical/plating workflow from the planned full microscopy interface integration.

@@ -44,6 +44,32 @@
   ],
   "conferences": [
     {
+      "id": "shanghai-electroplating-2026",
+      "period": {
+        "en": "18–20 December 2026",
+        "zh": "2026年12月18–20日"
+      },
+      "name": {
+        "en": "2026 National Academic Conference on Electronic Electroplating and Surface and Interface Treatment Technologies",
+        "zh": "2026全国电子电镀及表界面处理技术学术交流会"
+      },
+      "kind": "oral",
+      "location": {
+        "en": "Shanghai Jiao Tong University, Minhang Campus",
+        "zh": "上海交通大学闵行校区"
+      },
+      "talk": {
+        "title": {
+          "en": "Automated Screening and Growth Modeling for Copper Microvia Plating: From Electrochemical Fingerprints to Via Opening Morphology",
+          "zh": "铜微孔电镀的自动化筛选与生长建模：从电化学指纹到孔口形貌"
+        },
+        "summary": {
+          "en": "20 December, 14:00–14:20. The talk covered electrochemical fingerprints for screening copper microvia plating and modeling deposit growth and via opening morphology.",
+          "zh": "12月20日 14:00–14:20。报告围绕电化学指纹用于铜微孔电镀筛选，以及沉积生长与孔口形貌的建模。"
+        }
+      }
+    },
+    {
       "id": "rsc-first-2026",
       "period": {
         "en": "19–21 November 2026",

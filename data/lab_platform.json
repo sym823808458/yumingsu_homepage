@@ -11,8 +11,8 @@
     "zh": "自动化电镀实验室"
   },
   "intro": {
-    "en": "Our team designs the hardware and writes the software that runs solution preparation, electrochemical measurements and batch copper plating. We use instrument APIs and SDKs for programmatic control, with 3D microscopy for coating characterization. API integration for microscopy is a next step.",
-    "zh": "我们自主设计硬件并编写控制程序，通过仪器 API 和 SDK 将自动配液、电化学测试和批次铜电镀串起来，再用三维显微表征镀层。显微镜的 API 控制是下一步集成工作。"
+    "en": "We design the hardware and write the software for automated solution preparation, electrochemical measurements and batch copper plating. We use 3D microscopy to characterize deposits. Microscope API integration and automated transfer between stations are in development.",
+    "zh": "我们自主设计硬件并编写控制程序，用于自动配液、电化学测量和批次铜电镀。三维显微用于镀层表征，显微 API 与跨工位自动移载仍在集成。"
   },
   "features": [
     {
@@ -30,7 +30,12 @@
   ],
   "items": [
     {
-      "crop": [20, 133, 480, 384],
+      "crop": [
+        20,
+        133,
+        480,
+        384
+      ],
       "title": {
         "en": "Formulation & electrochemistry",
         "zh": "配液与电化学测试"
@@ -45,7 +50,12 @@
       }
     },
     {
-      "crop": [560, 220, 342, 274],
+      "crop": [
+        560,
+        220,
+        342,
+        274
+      ],
       "title": {
         "en": "Automated plating",
         "zh": "自动化电镀"
@@ -60,7 +70,12 @@
       }
     },
     {
-      "crop": [946, 300, 276, 221],
+      "crop": [
+        946,
+        300,
+        276,
+        221
+      ],
       "title": {
         "en": "3D microscopy",
         "zh": "三维显微表征"
@@ -72,6 +87,92 @@
       "alt": {
         "en": "3D microscope imaging a copper coupon for coating morphology analysis.",
         "zh": "用于铜样品镀层形貌分析的三维显微镜。"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "unit": {
+        "en": "Syringe pump array",
+        "zh": "注射泵阵列"
+      },
+      "operations": {
+        "en": "Metered and segmented dosing",
+        "zh": "定量加液、分段加液"
+      },
+      "milestone": {
+        "en": "Integrated in March 2026. Pump system operation validated in April.",
+        "zh": "2026年3月集成，4月完成泵系统运行验收"
+      }
+    },
+    {
+      "unit": {
+        "en": "Peristaltic pump circuit",
+        "zh": "蠕动泵液路"
+      },
+      "operations": {
+        "en": "Drain, supply cleaning solution and drain in stages",
+        "zh": "排液、清洗液供给、分段排液"
+      },
+      "milestone": {
+        "en": "Integrated in March 2026. Validated with the pump system in April.",
+        "zh": "2026年3月集成，4月随泵系统验收"
+      }
+    },
+    {
+      "unit": {
+        "en": "Rotating disk electrode (RDE)",
+        "zh": "旋转圆盘电极（RDE）"
+      },
+      "operations": {
+        "en": "Set rotation speed, start, stop and brake",
+        "zh": "设定转速、启停和制动"
+      },
+      "milestone": {
+        "en": "Initial integration in March 2026. Standalone control documented in May.",
+        "zh": "2026年3月完成初步集成，5月已有独立控制记录"
+      }
+    },
+    {
+      "unit": {
+        "en": "Electrochemical workstation",
+        "zh": "电化学工作站"
+      },
+      "operations": {
+        "en": "Run cyclic voltammetric stripping (CVS) from an experiment plan and export data",
+        "zh": "按实验计划运行 CVS 测量并导出数据"
+      },
+      "milestone": {
+        "en": "First measurements in January 2026. Integration with pumps and RDE in March. Batch operation validated in April.",
+        "zh": "2026年1月已有实验数据，3月与泵和 RDE 集成，4月验证批量运行"
+      }
+    },
+    {
+      "unit": {
+        "en": "Coupon fixture and plating station",
+        "zh": "铜片夹具与电镀工位"
+      },
+      "operations": {
+        "en": "Load coupons in a fixture, immerse in steps and plate in batches",
+        "zh": "夹具装载、梯次浸没、分批电镀"
+      },
+      "milestone": {
+        "en": "Plating workflow demonstrated by November 2026. Coupons were transferred manually after plating.",
+        "zh": "截至2026年11月，已演示电镀流程。镀后移载由人工完成。"
+      }
+    },
+    {
+      "unit": {
+        "en": "Extended depth of field 3D microscope",
+        "zh": "超景深三维显微镜"
+      },
+      "operations": {
+        "en": "Multidirectional lighting, Z-stack acquisition, via opening registration and visible surface reconstruction",
+        "zh": "多方向照明、Z 堆栈采集、孔口定位与可见表面重建"
+      },
+      "milestone": {
+        "en": "Instrument acceptance in July–August 2026. Imaging use documented in November. Microscope API integration is in progress.",
+        "zh": "2026年7–8月设备验收，11月已有成像应用记录。显微 API 仍在集成。"
       }
     }
   ]

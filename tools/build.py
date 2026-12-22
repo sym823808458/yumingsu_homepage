@@ -233,7 +233,25 @@ def lab_platform_section(lang, prefix):
         x, y, width, height = item['crop']
         image = f'<svg class="lab-platform-photo" viewBox="{x} {y} {width} {height}" role="img" aria-label="{E(item["alt"][lang])}" preserveAspectRatio="xMidYMid slice" focusable="false"><image href="{E(prefix+data["image"])}" x="0" y="0" width="{data["image_width"]}" height="{data["image_height"]}"/></svg>'
         cards.append(f'<article class="lab-platform-card"><div class="lab-platform-image">{image}</div><div class="lab-platform-copy"><h3>{E(item["title"][lang])}</h3><p>{E(item["text"][lang])}</p></div></article>')
-    return f'<section class="section lab-platform-section" id="lab">{heading(data["kicker"][lang],data["title"][lang])}<p class="lab-platform-intro">{E(data["intro"][lang])}</p><div class="lab-platform-tags">{tags}</div><div class="lab-platform-grid">{"".join(cards)}</div></section>'
+    title = '自动化控制基元与研发里程碑' if lang == 'zh' else 'Control primitives and development milestones'
+    labels = ('设备或工位', '已实现或已演示的动作', '研发里程碑') if lang == 'zh' else (
+        'Equipment or station', 'Implemented or demonstrated operations', 'Development milestone')
+    columns = ''.join(f'<th scope="col">{label}</th>' for label in labels)
+    rows = []
+    for item in data['controls']:
+        unit = E(item['unit'][lang])
+        operations = E(item['operations'][lang])
+        milestone = E(item['milestone'][lang])
+        rows.append(f'<tr><th scope="row">{unit}</th><td>{operations}</td><td>{milestone}</td></tr>')
+    controls = f'''<div class="academic-group">
+      <h3 id="lab-controls">{title}</h3>
+      <div class="conference-table-wrap" role="region" aria-labelledby="lab-controls" tabindex="0">
+        <table class="conference-table lab-control-table" aria-labelledby="lab-controls">
+          <thead><tr>{columns}</tr></thead><tbody>{"".join(rows)}</tbody>
+        </table>
+      </div>
+    </div>'''
+    return f'<section class="section lab-platform-section" id="lab">{heading(data["kicker"][lang],data["title"][lang])}<p class="lab-platform-intro">{E(data["intro"][lang])}</p><div class="lab-platform-tags">{tags}</div><div class="lab-platform-grid">{"".join(cards)}</div>{controls}</section>'
 
 
 def home_body(profile, papers, software, lang, prefix, activities):

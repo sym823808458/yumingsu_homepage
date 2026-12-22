@@ -679,6 +679,8 @@ nav a[aria-current="location"] {
 .conference-table th:nth-child(3),.conference-table td:nth-child(3) {width:17%;}
 .conference-table th:last-child,.conference-table td:last-child {width:20%; padding-right:0;}
 .conference-table tbody th {font-weight:400;}
+.lab-control-table :is(th,td):last-child {width:37%;}
+.lab-control-table tbody th {font-weight:700; color:var(--ink);}
 .conference-award {display:block; color:var(--green); font-size:12px; margin-top:7px;}
 @media(max-width:700px) {
   .academic-group > h3 {font-size:var(--text-heading);}
