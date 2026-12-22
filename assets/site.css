@@ -669,7 +669,7 @@ nav a[aria-current="location"] {
 .academic-record p {font-size:var(--text-body); line-height:1.8; margin:8px 0;}
 .academic-meta,.academic-record .academic-meta {font-size:var(--text-meta); line-height:1.8; color:var(--muted); margin:6px 0;}
 .academic-badge {display:inline-block; border:1px solid var(--line); color:var(--green); padding:2px 8px; font-size:12px; margin-top:9px;}
-.conference-table-wrap {max-width:100%; overflow-x:auto;}
+.conference-table-wrap {position:relative; max-width:100%; overflow-x:auto;}
 .conference-table-wrap:focus-visible {outline:2px solid var(--green); outline-offset:4px;}
 .conference-table {width:100%; min-width:660px; border-collapse:collapse; table-layout:fixed; font-size:var(--text-body); line-height:1.65;}
 .conference-table th,.conference-table td {text-align:left; vertical-align:top; padding:17px 18px 17px 0; border-bottom:1px solid var(--line); overflow-wrap:break-word;}
@@ -679,7 +679,9 @@ nav a[aria-current="location"] {
 .conference-table th:nth-child(3),.conference-table td:nth-child(3) {width:17%;}
 .conference-table th:last-child,.conference-table td:last-child {width:20%; padding-right:0;}
 .conference-table tbody th {font-weight:400;}
-.lab-control-table :is(th,td):last-child {width:37%;}
+.lab-control-table :is(th,td):nth-child(2) {width:34%;}
+.lab-control-table :is(th,td):nth-child(3) {width:33%;}
+.lab-control-table :is(th,td):last-child {width:13%; text-align:center; color:var(--green);}
 .lab-control-table tbody th {font-weight:700; color:var(--ink);}
 .conference-award {display:block; color:var(--green); font-size:12px; margin-top:7px;}
 @media(max-width:700px) {

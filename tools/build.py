@@ -234,19 +234,24 @@ def lab_platform_section(lang, prefix):
         image = f'<svg class="lab-platform-photo" viewBox="{x} {y} {width} {height}" role="img" aria-label="{E(item["alt"][lang])}" preserveAspectRatio="xMidYMid slice" focusable="false"><image href="{E(prefix+data["image"])}" x="0" y="0" width="{data["image_width"]}" height="{data["image_height"]}"/></svg>'
         cards.append(f'<article class="lab-platform-card"><div class="lab-platform-image">{image}</div><div class="lab-platform-copy"><h3>{E(item["title"][lang])}</h3><p>{E(item["text"][lang])}</p></div></article>')
     title = '自动化控制基元与研发里程碑' if lang == 'zh' else 'Control primitives and development milestones'
-    labels = ('设备或工位', '已实现或已演示的动作', '研发里程碑') if lang == 'zh' else (
-        'Equipment or station', 'Implemented or demonstrated operations', 'Development milestone')
+    labels = ('设备或工位', '控制动作或用途', '研发里程碑', 'API 控制') if lang == 'zh' else (
+        'Equipment or station', 'Control operations or role', 'Development milestone', 'API control')
+    api_note = ('✓ 表示纳入 API 控制范围，设备的到货、验证和集成进度见各行里程碑。' if lang == 'zh' else
+                'A check mark indicates equipment in scope for API control. The milestones show arrival, validation and integration progress.')
+    api_label = '纳入 API 控制范围' if lang == 'zh' else 'In scope for API control'
     columns = ''.join(f'<th scope="col">{label}</th>' for label in labels)
     rows = []
     for item in data['controls']:
         unit = E(item['unit'][lang])
         operations = E(item['operations'][lang])
         milestone = E(item['milestone'][lang])
-        rows.append(f'<tr><th scope="row">{unit}</th><td>{operations}</td><td>{milestone}</td></tr>')
+        api = f'<span aria-hidden="true">✓</span><span class="sr-only">{api_label}</span>'
+        rows.append(f'<tr><th scope="row">{unit}</th><td>{operations}</td><td>{milestone}</td><td>{api}</td></tr>')
     controls = f'''<div class="academic-group">
       <h3 id="lab-controls">{title}</h3>
+      <p class="academic-meta" id="lab-api-note">{api_note}</p>
       <div class="conference-table-wrap" role="region" aria-labelledby="lab-controls" tabindex="0">
-        <table class="conference-table lab-control-table" aria-labelledby="lab-controls">
+        <table class="conference-table lab-control-table" aria-labelledby="lab-controls" aria-describedby="lab-api-note">
           <thead><tr>{columns}</tr></thead><tbody>{"".join(rows)}</tbody>
         </table>
       </div>

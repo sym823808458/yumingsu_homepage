@@ -143,8 +143,8 @@
         "zh": "按实验计划运行 CVS 测量并导出数据"
       },
       "milestone": {
-        "en": "First measurements in January 2026. Integration with pumps and RDE in March. Batch operation validated in April.",
-        "zh": "2026年1月已有实验数据，3月与泵和 RDE 集成，4月验证批量运行"
+        "en": "Integrated with pumps and RDE in March 2026. First measurements and batch operation validation in April.",
+        "zh": "2026年3月与泵和 RDE 集成，4月首次测量并验证批量运行。"
       }
     },
     {
@@ -173,6 +173,76 @@
       "milestone": {
         "en": "Instrument acceptance in July–August 2026. Imaging use documented in November. Microscope API integration is in progress.",
         "zh": "2026年7–8月设备验收，11月已有成像应用记录。显微 API 仍在集成。"
+      }
+    },
+    {
+      "unit": {
+        "en": "AGV and robotic arm",
+        "zh": "AGV 小车与机械臂"
+      },
+      "operations": {
+        "en": "For transfer between stations and sample handling",
+        "zh": "用于跨工位移载与样片取放"
+      },
+      "milestone": {
+        "en": "Arrived in December 2026",
+        "zh": "2026年12月到货"
+      }
+    },
+    {
+      "unit": {
+        "en": "Polishing machine",
+        "zh": "抛光机"
+      },
+      "operations": {
+        "en": "For polishing sample surfaces",
+        "zh": "用于样片表面抛光"
+      },
+      "milestone": {
+        "en": "Arrives in January 2027",
+        "zh": "2027年1月到货"
+      }
+    },
+    {
+      "unit": {
+        "en": "Four-point probe conductivity tester",
+        "zh": "四探针电导测试仪"
+      },
+      "operations": {
+        "en": "For measuring the sheet resistance of deposits",
+        "zh": "用于测量镀层的片电阻"
+      },
+      "milestone": {
+        "en": "Arrived in June 2026",
+        "zh": "2026年6月到货"
+      }
+    },
+    {
+      "unit": {
+        "en": "Ultrasonic cleaner",
+        "zh": "超声波清洗机"
+      },
+      "operations": {
+        "en": "For sample cleaning",
+        "zh": "用于样片清洗"
+      },
+      "milestone": {
+        "en": "Arrived in September 2026",
+        "zh": "2026年9月到货"
+      }
+    },
+    {
+      "unit": {
+        "en": "Precision balance",
+        "zh": "精密天平"
+      },
+      "operations": {
+        "en": "For weighing samples and reagents precisely",
+        "zh": "用于样片和试剂的精密称量"
+      },
+      "milestone": {
+        "en": "Arrived in late November 2026",
+        "zh": "2026年11月底到货"
       }
     }
   ]

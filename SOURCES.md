@@ -211,6 +211,8 @@ The supplied third-round conference notice lists the meeting on 18–20 December
 
 Laboratory milestones use the August 2026 progress report, the May 2026 hardware handover, and the November 2026 RSC FIRST presentation. Dates refer to documented integration, validation or demonstration milestones. Imaging use and microscope API integration are recorded separately.
 
+The author corrected the first workstation measurements to April 2026 and supplied arrival months for the AGV and robotic arm, polishing machine, four-point probe, ultrasonic cleaner, and precision balance. The API column records the scope of programmable control. The milestone column records commissioning progress where known.
+
 ## Electroplating laboratory showcase — 2026-11-20
 
 The author supplied a three-photo overview of the laboratory stations: pump-assisted formulation and electrochemical testing, batch plating of pre-drilled copper coupons, and 3D microscopy. The photos are extracted from that supplied overview and displayed with bilingual text. Progress notes dated 2026-08-07 describe the automated dosing/electrochemistry and plating platform as running, with microscopy equipment received and training complete. A 2026-09-10 work plan still lists microscope SDK/API integration as work not yet started. The public text therefore emphasizes API/SDK-first design and in-house hardware/control programming while distinguishing the running electrochemical/plating workflow from the planned full microscopy interface integration.
